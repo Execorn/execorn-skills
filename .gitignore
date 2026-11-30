@@ -6,6 +6,7 @@ __pycache__/
 *.swo
 .env
 .env.*
+!.env.example
 .coverage
 .coverage.*
 .pytest_cache/
