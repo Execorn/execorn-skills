@@ -1,0 +1,84 @@
+# Example OpenAI Codex CLI MCP configuration (~/.codex/config.toml)
+# Replace <PLACEHOLDERS> and absolute $HOME paths before enabling.
+
+[mcp_servers.arxiv]
+command = "uvx"
+args = ["arxiv-mcp-server"]
+
+[mcp_servers.paper_search]
+command = "uvx"
+args = ["--with", "mcp<2", "paper-search-mcp"]
+
+[mcp_servers.crossref]
+command = "npx"
+args = ["-y", "@cyanheads/crossref-mcp-server"]
+
+[mcp_servers.scholar]
+command = "uvx"
+args = ["--with", "mcp<2", "semanticscholar-mcp-server"]
+
+[mcp_servers.zotero]
+command = "uvx"
+args = ["zotero-mcp"]
+env = { ZOTERO_LOCAL = "true" }
+
+[mcp_servers.fred]
+command = "uvx"
+args = ["fred-mcp-server"]
+env = { FRED_API_KEY = "<YOUR_FRED_API_KEY>" }
+
+[mcp_servers.sec_edgar]
+command = "uvx"
+args = ["sec-edgar-mcp"]
+env = { SEC_EDGAR_USER_AGENT = "<YourName your.email@example.com>" }
+
+[mcp_servers.openbb]
+command = "uvx"
+args = ["--from", "openbb-mcp-server", "openbb-mcp", "--transport", "stdio"]
+
+[mcp_servers.worldbank]
+command = "npx"
+args = ["-y", "worldbank-mcp"]
+
+[mcp_servers.freestockmcp]
+url = "https://freestockmcp.com/mcp"
+
+[mcp_servers.kaggle]
+url = "https://www.kaggle.com/mcp"
+bearer_token_env_var = "KAGGLE_MCP_TOKEN"
+
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+
+[mcp_servers.sympy_sandbox]
+command = "uvx"
+args = ["sym-mcp"]
+
+[mcp_servers.lean_lsp]
+command = "uvx"
+args = ["lean-lsp-mcp"]
+
+[mcp_servers.wolfram]
+command = "/opt/WolframEngine/Executables/wolfram"
+args = ["-run", "$HistoryLength=0; PacletSymbol[\"Wolfram/AgentTools\",\"Wolfram`AgentTools`StartMCPServer\"][]", "-noinit", "-noprompt"]
+env = { MCP_SERVER_NAME = "Wolfram", WOLFRAM_BASE = "/usr/share/WolframEngine", WOLFRAM_LOCALBASE = "<HOME>/.Wolfram/Objects", WOLFRAM_USERBASE = "<HOME>/.WolframEngine" }
+
+[mcp_servers.jupyter_nb]
+command = "antigravity-nb"
+args = ["serve-agent", "--workspace-root", "."]
+
+[mcp_servers.ai_humanizer]
+command = "node"
+args = ["<HOME>/.local/share/mcp-servers/ai-humanizer-mcp-server/build/index.js"]
+
+[mcp_servers.codegraph]
+command = "codegraph"
+args = ["serve", "--mcp", "--no-telemetry"]
+env = { CODEGRAPH_TELEMETRY = "0", CODEGRAPH_NO_DAEMON = "1" }
+
+[mcp_servers.graphify]
+command = "graphify-mcp"
+
+[mcp_servers.context_mode]
+command = "npx"
+args = ["-y", "context-mode"]

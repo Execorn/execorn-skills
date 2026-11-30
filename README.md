@@ -1,13 +1,14 @@
 # execorn-skills
 
-Harness-agnostic collection of engineering, research, design, and quantitative finance agent skills. Skills tightly coupled to a specific agent runtime (such as Gemini/Antigravity-only subagent, compaction, or installer workflows) are excluded.
+Harness-agnostic collection of engineering, research, design, and quantitative finance agent skills plus portable MCP server configurations. Skills tightly coupled to a specific agent runtime (such as Gemini/Antigravity-only subagent, compaction, or installer workflows) are excluded.
 
 ## Structure
 
 ```text
 execorn-skills/
-├── global/        # Portable global skills (from ~/.gemini/config/skills & ~/.agents/skills)
-└── derivatives/   # Quantitative finance & GPU engineering skills (from derivatives/.agents/skills)
+├── global/        # Portable global skills (from ~/.gemini/config/skills, ~/.agents/skills, context7)
+├── derivatives/   # Quantitative finance & GPU engineering skills (from derivatives/.agents/skills)
+└── mcp/           # Sanitized MCP configs, Fedora build/install guide, and lazy C stdio proxy
 ```
 
 ## Global Skills (`global/`)
@@ -15,6 +16,7 @@ execorn-skills/
 | Skill | Summary |
 | :--- | :--- |
 | [`benchmark`](global/benchmark/) | Empirical hardware telemetry and ad-hoc stress-test harnesses |
+| [`context7-mcp`](global/context7-mcp/) | Up-to-date library/framework documentation lookup via Context7 MCP |
 | [`find-skills`](global/find-skills/) | Discover and install skills from the open agent skills ecosystem |
 | [`git-vcs`](global/git-vcs/) | Pre-commit gates, atomic commits, CI verification, and merge conflict resolution |
 | [`humanize-writing`](global/humanize-writing/) | Editorial rewrite workflow for natural, human-sounding prose |
@@ -52,6 +54,15 @@ execorn-skills/
 | [`tensorrt-engine-optimization`](derivatives/tensorrt-engine-optimization/) | TensorRT compilation, ONNX export, and FP16 tensor core acceleration |
 | [`uncertainty-and-units`](derivatives/uncertainty-and-units/) | Dimensional analysis and Gaussian error propagation with Pint and Uncertainties |
 | [`verifying-symbolic-sdes`](derivatives/verifying-symbolic-sdes/) | Formal and symbolic SDE verification via Wolfram Engine, SymPy, and Lean 4 |
+
+## MCP Configurations & Fedora Setup (`mcp/`)
+
+See [`mcp/README.md`](mcp/README.md) for full Fedora package prerequisites, per-server installation/build steps, environment variable setup, cross-harness adaptation (Claude Code, Codex CLI, Cursor, OpenCode, Gemini CLI), and the optional C lazy-spawn proxy:
+
+- [`mcp/mcp_config.example.json`](mcp/mcp_config.example.json) — Portable JSON config (`mcpServers`)
+- [`mcp/codex_config.example.toml`](mcp/codex_config.example.toml) — OpenAI Codex CLI TOML config
+- [`mcp/.env.example`](mcp/.env.example) — Secret/API-key environment template
+- [`mcp/proxy/lazy_mcp_proxy.c`](mcp/proxy/lazy_mcp_proxy.c) — Portable C stdio lazy-loading MCP proxy
 
 ## Installation
 

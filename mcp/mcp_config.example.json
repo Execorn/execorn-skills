@@ -1,0 +1,107 @@
+{
+  "mcpServers": {
+    "arxiv": {
+      "command": "uvx",
+      "args": ["arxiv-mcp-server"]
+    },
+    "paper-search": {
+      "command": "uvx",
+      "args": ["--with", "mcp<2", "paper-search-mcp"]
+    },
+    "crossref": {
+      "command": "npx",
+      "args": ["-y", "@cyanheads/crossref-mcp-server"]
+    },
+    "scholar": {
+      "command": "uvx",
+      "args": ["--with", "mcp<2", "semanticscholar-mcp-server"]
+    },
+    "zotero": {
+      "command": "uvx",
+      "args": ["zotero-mcp"],
+      "env": {
+        "ZOTERO_LOCAL": "true"
+      }
+    },
+    "fred": {
+      "command": "uvx",
+      "args": ["fred-mcp-server"],
+      "env": {
+        "FRED_API_KEY": "${FRED_API_KEY}"
+      }
+    },
+    "sec-edgar": {
+      "command": "uvx",
+      "args": ["sec-edgar-mcp"],
+      "env": {
+        "SEC_EDGAR_USER_AGENT": "${SEC_EDGAR_USER_AGENT}"
+      }
+    },
+    "openbb": {
+      "command": "uvx",
+      "args": ["--from", "openbb-mcp-server", "openbb-mcp", "--transport", "stdio"]
+    },
+    "worldbank": {
+      "command": "npx",
+      "args": ["-y", "worldbank-mcp"]
+    },
+    "freestockmcp": {
+      "url": "https://freestockmcp.com/mcp"
+    },
+    "kaggle": {
+      "url": "https://www.kaggle.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${KAGGLE_MCP_TOKEN}"
+      }
+    },
+    "context7": {
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "wolfram": {
+      "command": "/opt/WolframEngine/Executables/wolfram",
+      "args": [
+        "-run",
+        "$HistoryLength=0; PacletSymbol[\"Wolfram/AgentTools\",\"Wolfram`AgentTools`StartMCPServer\"][]",
+        "-noinit",
+        "-noprompt"
+      ],
+      "env": {
+        "MCP_SERVER_NAME": "Wolfram",
+        "WOLFRAM_BASE": "/usr/share/WolframEngine",
+        "WOLFRAM_LOCALBASE": "${HOME}/.Wolfram/Objects",
+        "WOLFRAM_USERBASE": "${HOME}/.WolframEngine"
+      }
+    },
+    "sympy-sandbox": {
+      "command": "uvx",
+      "args": ["sym-mcp"]
+    },
+    "lean-lsp": {
+      "command": "uvx",
+      "args": ["lean-lsp-mcp"]
+    },
+    "jupyter-nb": {
+      "command": "antigravity-nb",
+      "args": ["serve-agent", "--workspace-root", "${workspaceFolder}"]
+    },
+    "ai-humanizer": {
+      "command": "node",
+      "args": ["${HOME}/.local/share/mcp-servers/ai-humanizer-mcp-server/build/index.js"]
+    },
+    "codegraph": {
+      "command": "codegraph",
+      "args": ["serve", "--mcp", "--no-telemetry"],
+      "env": {
+        "CODEGRAPH_TELEMETRY": "0",
+        "CODEGRAPH_NO_DAEMON": "1"
+      }
+    },
+    "graphify": {
+      "command": "graphify-mcp"
+    },
+    "context-mode": {
+      "command": "npx",
+      "args": ["-y", "context-mode"]
+    }
+  }
+}
