@@ -1,30 +1,29 @@
 # execorn-skills
 
-Curated collection of Google Antigravity / Gemini agent skills organized into global engineering workflows and `derivatives` quantitative finance skills.
+Harness-agnostic collection of engineering, research, design, and quantitative finance agent skills. Skills tightly coupled to a specific agent runtime (such as Gemini/Antigravity-only subagent, compaction, or installer workflows) are excluded.
 
 ## Structure
 
 ```text
 execorn-skills/
-├── global/        # Global skills (sourced from ~/.gemini/config/skills)
-└── derivatives/   # Quantitative finance & GPU engineering skills (sourced from derivatives/.agents/skills)
+├── global/        # Portable global skills (from ~/.gemini/config/skills & ~/.agents/skills)
+└── derivatives/   # Quantitative finance & GPU engineering skills (from derivatives/.agents/skills)
 ```
 
 ## Global Skills (`global/`)
 
 | Skill | Summary |
 | :--- | :--- |
-| [`battle`](global/battle/) | Competing subagent implementations evaluated in isolated branched workspaces |
 | [`benchmark`](global/benchmark/) | Empirical hardware telemetry and ad-hoc stress-test harnesses |
-| [`compaction`](global/compaction/) | On-demand context compaction into durable artifacts |
+| [`find-skills`](global/find-skills/) | Discover and install skills from the open agent skills ecosystem |
 | [`git-vcs`](global/git-vcs/) | Pre-commit gates, atomic commits, CI verification, and merge conflict resolution |
 | [`humanize-writing`](global/humanize-writing/) | Editorial rewrite workflow for natural, human-sounding prose |
-| [`owl`](global/owl/) | Decoupled investigation and code-synthesis pipeline |
-| [`product-spec`](global/product-spec/) | Product specs (PRDs), JTBD use cases, and `/goal` contracts |
+| [`peer-review`](global/peer-review/) | Evidence-bounded scientific manuscript peer-review and claim-evidence audits |
+| [`product-spec`](global/product-spec/) | Product specs (PRDs), JTBD use cases, and goal contracts |
+| [`quant-analyst`](global/quant-analyst/) | Financial modeling, strategy backtesting, risk metrics, and portfolio optimization |
 | [`readme-writer`](global/readme-writer/) | Structured software `README.md` authoring and revision |
-| [`skill-install`](global/skill-install/) | Skill installation, migration, and two-tier routing audit |
 | [`software-engineering`](global/software-engineering/) | Domain router for architecture, debugging, TDD, code review, and ML engineering |
-| [`spec-swarm`](global/spec-swarm/) | Multi-agent research and engineering swarm for full specifications |
+| [`statistical-analysis`](global/statistical-analysis/) | Statistical test selection, assumption checks, effect sizes, power, and Bayesian analysis |
 | [`ui-ux-pro-max`](global/ui-ux-pro-max/) | Design-system generator, UI/UX intelligence, and visual asset suite |
 | [`writing-code-comments`](global/writing-code-comments/) | High-signal code comment gating and diff hygiene |
 
@@ -56,11 +55,11 @@ execorn-skills/
 
 ## Installation
 
-Copy individual skills or folders into your Antigravity global or project skill directory:
+Copy individual skills or folders into your agent harness skill directory (e.g., `~/.agents/skills/`, `~/.claude/skills/`, or a project's `.agents/skills/`):
 
 ```bash
 # Install global skills
-cp -a global/* ~/.gemini/config/skills/
+cp -a global/* ~/.agents/skills/
 
 # Install project-specific skills into a workspace
 cp -a derivatives/* /path/to/workspace/.agents/skills/
